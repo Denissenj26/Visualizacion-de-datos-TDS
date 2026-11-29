@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sobre el Proyecto | La Plaza como Punto de Encuentro Ciudadano</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            wire: {
+              bg: '#fbf6fb',
+              panel: '#ffffff',
+              card: '#fdf9fd',
+              border: '#e8dbe6',
+              ink: '#0f172a',
+              muted: '#475569',
+              accent: '#e24a5b',
+              coral: '#e24a5b',
+              amber: '#f28e4b',
+              emerald: '#62b07c',
+              violet: '#9f82c4'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Tipografía Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Estilos compartidos -->
+  <link rel="stylesheet" href="css/style.css?v=20261129b" />
+</head>
+<body class="slides-mode h-screen w-screen relative overflow-hidden bg-wire-bg text-wire-ink font-sans select-none">
+
+  <!-- ===================================================================
+       BARRA SUPERIOR FIJA
+       =================================================================== -->
+  <header id="global-header" class="fixed top-0 left-0 right-0 h-11 sm:h-12 px-6 sm:px-10 border-b border-wire-border/70 bg-wire-bg/90 backdrop-blur flex items-center justify-between z-40">
+    <div class="flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-wire-ink"></span>
+      <a href="index.html" class="text-xs font-semibold tracking-wider uppercase text-wire-ink hover:text-wire-accent transition">
+        La Plaza como Punto de Encuentro Ciudadano
+      </a>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="index.html" class="inline-flex items-center gap-1.5 text-xs font-semibold text-wire-accent hover:text-wire-ink transition bg-white/70 hover:bg-white px-3 py-1 rounded-full border border-wire-border/60 shadow-xs">
+        <span>←</span> Volver a la visualización
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       NAVEGACIÓN LATERAL DERECHA (Pantalla 01 y 02)
+       =================================================================== -->
+  <nav id="side-nav" aria-label="Navegación de pantallas" class="fixed right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-3">
+    <button onclick="goToSlide(1)" class="about-nav-btn group flex items-center gap-2.5 cursor-pointer" data-slide="1" aria-label="Fundamento">
+      <span class="text-[11px] text-wire-ink font-semibold bg-wire-panel/90 border border-wire-border px-2.5 py-0.5 rounded-full shadow-xs opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">Fundamento</span>
+      <span id="badge-slide-1" class="w-7 h-7 rounded-full border border-wire-ink bg-wire-ink text-white text-[11px] font-semibold flex items-center justify-center transition">01</span>
+    </button>
+    <button onclick="goToSlide(2)" class="about-nav-btn group flex items-center gap-2.5 cursor-pointer" data-slide="2" aria-label="Registro en Plaza de Mayo">
+      <span class="text-[11px] text-wire-muted bg-wire-panel/90 border border-wire-border px-2.5 py-0.5 rounded-full shadow-xs opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">Registro en Plaza de Mayo</span>
+      <span id="badge-slide-2" class="w-7 h-7 rounded-full border border-wire-border bg-wire-panel text-wire-muted group-hover:text-wire-ink group-hover:border-wire-ink text-[11px] flex items-center justify-center transition">02</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================
+       ESCENARIO PRINCIPAL (2 PANTALLAS CENTRADAS SIN SCROLL)
+       =================================================================== -->
+  <main class="w-full h-full relative overflow-hidden block">
+
+    <!-- -----------------------------------------------------------------
+         PANTALLA 01: FUNDAMENTO (Solo texto rojo, cajas centradas y más anchas)
+         ----------------------------------------------------------------- -->
+    <section id="slide-1" class="about-slide active w-full h-full flex-col justify-between items-center pt-[50px] sm:pt-[54px] pb-12 px-6 sm:px-12 relative overflow-hidden">
+      <!-- Solo texto en rojo centrado a distancia mínima de la línea superior (6 px) -->
+      <div class="w-full shrink-0 text-center">
+        <span class="text-[10px] tracking-widest uppercase text-wire-accent font-bold block text-center">01 // Fundamento</span>
+      </div>
+
+      <!-- Cajas de información amplias y perfectamente centradas en la pantalla -->
+      <div class="w-full max-w-5xl lg:max-w-6xl xl:max-w-7xl mx-auto my-auto grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 items-stretch px-2 sm:px-4">
+
+        <!-- Tarjeta 1: Inicio del proyecto y pregunta guía -->
+        <div class="bg-white/95 border border-wire-border rounded-2xl p-5 sm:p-6 lg:p-7 shadow-xs flex flex-col justify-between backdrop-blur">
+          <div class="space-y-3.5">
+            <!-- Círculo rojo en el subtítulo -->
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-wire-coral shrink-0"></span>
+              <span class="text-[11px] uppercase font-bold tracking-wider text-wire-muted">Inicio del proyecto</span>
+            </div>
+
+            <!-- Pregunta guía destacada con borde rojo -->
+            <div class="bg-wire-card border-l-4 border-wire-coral p-4 rounded-r-xl">
+              <span class="text-[10px] uppercase font-bold text-wire-coral tracking-wider block mb-1">Pregunta Guía</span>
+              <p class="text-[13.5px] sm:text-[14.5px] font-bold text-wire-ink leading-snug">
+                ¿Cómo se relacionan los desplazamientos peatonales con el transporte público y el tránsito vehicular en Plaza Sotomayor?
+              </p>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-wire-muted leading-relaxed">
+              La Plaza Sotomayor se presenta como un sitio idóneo para el estudio de las dinámicas urbanas de flujo y permanencia por diversas razones estructurales e históricas, por lo que como grupo comenzamos la base de nuestro proyecto observando cada esquina de la plaza, considerando <strong>6 en total</strong>, abarcando tres dimensiones analíticas en paralelo: desplazamientos peatonales, transporte público y tránsito vehicular.
+            </p>
+
+            <p class="text-xs sm:text-[13px] text-wire-muted leading-relaxed">
+              Cada registro consistió en bloques temporales de <strong>10 minutos por salida</strong> bajo una tabla común. A su vez, realizamos encuestas para obtener datos cualitativos de los transeúntes.
+            </p>
+          </div>
+
+          <!-- Enlaces externos con flecha diagonal indicando apertura en otra pestaña -->
+          <div class="mt-5 pt-4 border-t border-wire-border/50 flex flex-wrap items-center gap-3">
+            <a href="https://wiki.ead.pucv.cl/Visualizaci%C3%B3n_de_Datos_Interactiva_TDS_2026_-_Denisse_Navarro" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-xs font-semibold text-wire-ink hover:text-wire-coral bg-wire-card hover:bg-white px-4 py-2 rounded-xl border border-wire-border/80 transition shadow-2xs">
+              <span>Wiki del Proyecto (e[ad] PUCV)</span>
+              <span class="text-xs font-bold text-wire-coral transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+            <a href="https://pedropablob.github.io/visualizando-los-flujos/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 text-xs font-semibold text-wire-ink hover:text-wire-coral bg-wire-card hover:bg-white px-4 py-2 rounded-xl border border-wire-border/80 transition shadow-2xs">
+              <span>Recopilación Grupal de Datos</span>
+              <span class="text-xs font-bold text-wire-coral transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Tarjeta 2: Modelo interactivo y láminas transparentes -->
+        <div class="bg-white/95 border border-wire-border rounded-2xl p-5 sm:p-6 lg:p-7 shadow-xs flex flex-col justify-between backdrop-blur">
+          <div class="space-y-3.5">
+            <!-- Círculo rojo en el subtítulo -->
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-wire-coral shrink-0"></span>
+              <span class="text-[11px] uppercase font-bold tracking-wider text-wire-muted">Modelo interactivo y registro espacial</span>
+            </div>
+
+            <p class="text-xs sm:text-[13px] text-wire-muted leading-relaxed">
+              Una vez analizadas las oportunidades del proyecto se comenzó a trabajar en un <strong>modelo interactivo</strong> que permitió registrar recorridos referidos por las personas que atravesaron ambas plazas. Cada participante dibujó su trayecto sobre una lámina transparente, usando el <strong>color asociado a la esquina de ingreso</strong>. También pudo marcar cruces fuera de la senda y ubicar dificultades mediante pictogramas.
+            </p>
+
+            <div class="bg-wire-card p-4 rounded-xl border border-wire-border/60 text-xs sm:text-[13px] text-wire-ink/90 leading-relaxed">
+              <span class="font-bold text-wire-ink block mb-1">Superposición de láminas:</span>
+              La superposición de las láminas permite observar rutas compartidas y zonas donde se concentran dificultades. Este registro espacial complementa los conteos y las encuestas: muestra por dónde dicen haber pasado las personas y en qué puntos identifican problemas durante el recorrido.
+            </div>
+          </div>
+
+          <!-- Botón de acceso a fotos del tablero -->
+          <div class="mt-5 pt-4 border-t border-wire-border/50 flex items-center justify-between">
+            <span class="text-[11.5px] text-wire-muted font-medium">8 fotografías del dispositivo en terreno</span>
+            <button onclick="goToSlide(2)" class="group inline-flex items-center gap-2 text-xs font-bold text-white bg-wire-ink hover:bg-wire-accent px-4 py-2 rounded-xl transition shadow-xs cursor-pointer">
+              <span>Ver fotos en Plaza de Mayo</span>
+              <span class="transition-transform duration-150 group-hover:translate-x-0.5">→</span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Créditos del proyecto centrados en la parte inferior -->
+      <div class="w-full shrink-0 text-center pb-1">
+        <p class="text-[11.5px] sm:text-xs text-wire-muted font-medium tracking-wide">
+          Créditos del proyecto: <strong class="text-wire-ink font-semibold">Denisse Navarro Jiménez</strong> — Taller Diseño de Servicios 2026
+        </p>
+      </div>
+    </section>
+
+    <!-- -----------------------------------------------------------------
+         PANTALLA 02: FOTOS (Solo texto rojo: Registro en Plaza de Mayo, sin pies de foto)
+         ----------------------------------------------------------------- -->
+    <section id="slide-2" class="about-slide w-full h-full flex-col justify-between items-center pt-[50px] sm:pt-[54px] pb-12 px-6 sm:px-12 relative overflow-hidden">
+      <!-- Solo texto en rojo que dice: Registro en Plaza de Mayo -->
+      <div class="w-full shrink-0 text-center">
+        <span class="text-[10px] tracking-widest uppercase text-wire-accent font-bold block text-center">02 // Registro en Plaza de Mayo</span>
+      </div>
+
+      <!-- Contenedor del Carrusel Interactivo centrado en la pantalla (sin pies de foto) -->
+      <div class="w-full max-w-4xl lg:max-w-5xl mx-auto my-auto flex flex-col items-center justify-center">
+
+        <!-- Visor principal: fotos full sin bordes blancos -->
+        <div class="relative w-full max-w-3xl lg:max-w-4xl h-[340px] sm:h-[400px] md:h-[450px] bg-neutral-900 rounded-2xl overflow-hidden shadow-xl flex items-center justify-center group">
+          <!-- Imagen activa (full sin bordes blancos: object-cover) -->
+          <img
+            id="carousel-main-img"
+            src="assets/img/tablero-modelo-laminas.jpg"
+            alt="Registro en Plaza de Mayo"
+            class="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-[1.01]"
+            onclick="openLightbox()"
+          />
+
+          <!-- Botón de agrandar imagen en la esquina superior derecha -->
+          <button
+            onclick="openLightbox()"
+            aria-label="Agrandar imagen"
+            title="Agrandar imagen a pantalla completa"
+            class="absolute top-3.5 right-3.5 bg-black/80 hover:bg-black text-white text-xs font-semibold px-3 py-1.5 rounded-xl flex items-center gap-1.5 backdrop-blur border border-white/20 transition shadow-md cursor-pointer z-10"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" /></svg>
+            <span class="hidden sm:inline">Agrandar</span>
+          </button>
+
+          <!-- Contador discreto en la esquina superior izquierda -->
+          <div class="absolute top-3.5 left-3.5 bg-black/80 backdrop-blur text-white text-[11px] font-bold px-2.5 py-1 rounded-lg border border-white/20 shadow-sm z-10">
+            <span id="carousel-counter">1 / 8</span>
+          </div>
+
+          <!-- Botón Anterior (oscuro con alto contraste) -->
+          <button
+            onclick="prevImage()"
+            aria-label="Imagen anterior"
+            class="absolute left-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/80 hover:bg-black text-white shadow-xl flex items-center justify-center text-xl font-bold border border-white/30 transition cursor-pointer z-10"
+          >
+            ‹
+          </button>
+
+          <!-- Botón Siguiente (oscuro con alto contraste) -->
+          <button
+            onclick="nextImage()"
+            aria-label="Imagen siguiente"
+            class="absolute right-3.5 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/80 hover:bg-black text-white shadow-xl flex items-center justify-center text-xl font-bold border border-white/30 transition cursor-pointer z-10"
+          >
+            ›
+          </button>
+        </div>
+
+        <!-- Tira de Miniaturas (Thumbnails) para navegación directa -->
+        <div id="thumbnails-track" class="w-full max-w-3xl lg:max-w-4xl flex items-center justify-center gap-2.5 mt-3.5 px-2 overflow-x-auto py-1">
+          <!-- Generadas con JS -->
+        </div>
+
+      </div>
+
+      <!-- Espacio reservado para equilibrar el centrado vertical -->
+      <div class="w-full shrink-0 h-4"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       PIE DE PÁGINA FIJO CON FLECHA PARA ALTERNAR ENTRE PANTALLAS 01 Y 02
+       =================================================================== -->
+  <footer id="global-footer" class="fixed bottom-0 left-0 right-0 h-12 flex items-center justify-center z-40 pointer-events-none">
+    <button onclick="toggleSlide()" aria-label="Cambiar pantalla" class="p-2 text-wire-ink/85 hover:text-wire-ink hover:translate-y-0.5 transition cursor-pointer pointer-events-auto">
+      <svg id="footer-arrow-icon" class="w-6 h-6 transition-transform duration-300 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 6l5 5 5-5M7 13l5 5 5-5" />
+      </svg>
+    </button>
+  </footer>
+
+  <!-- ===================================================================
+       MODAL LIGHTBOX (AGRANDAR IMAGEN A PANTALLA COMPLETA CON BOTONES OSCUROS)
+       =================================================================== -->
+  <div id="lightbox-modal" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8 select-none transition-opacity duration-200">
+    <!-- Botón Cerrar Lightbox (Oscuro sólido y nítido) -->
+    <button onclick="closeLightbox()" aria-label="Cerrar ampliación" class="absolute top-4 right-4 sm:top-6 sm:right-6 w-11 h-11 rounded-full bg-black text-white border-2 border-white/60 shadow-2xl flex items-center justify-center text-lg font-bold transition hover:scale-105 cursor-pointer z-50">
+      ✕
+    </button>
+
+    <!-- Flecha izquierda en modal (Oscura sólida y nítida) -->
+    <button onclick="prevImage()" aria-label="Imagen anterior" class="absolute left-3 sm:left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black text-white border-2 border-white/60 shadow-2xl flex items-center justify-center text-2xl font-bold transition hover:scale-105 cursor-pointer z-50">
+      ‹
+    </button>
+
+    <!-- Flecha derecha en modal (Oscura sólida y nítida) -->
+    <button onclick="nextImage()" aria-label="Imagen siguiente" class="absolute right-3 sm:right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-black text-white border-2 border-white/60 shadow-2xl flex items-center justify-center text-2xl font-bold transition hover:scale-105 cursor-pointer z-50">
+      ›
+    </button>
+
+    <!-- Contenedor de la foto ampliada (sin bordes blancos ni pie de imagen) -->
+    <div class="relative max-w-5xl max-h-[88vh] flex flex-col items-center justify-center">
+      <img
+        id="lightbox-img"
+        src=""
+        alt="Registro en Plaza de Mayo ampliado"
+        class="max-w-full max-h-[84vh] object-contain rounded-xl shadow-2xl"
+      />
+      <div class="mt-2.5 text-center text-white/80 text-xs font-semibold">
+        <span id="lightbox-counter"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       LÓGICA INTERACTIVA DE PANTALLAS Y CARRUSEL
+       =================================================================== -->
+  <script>
+    // Colección de las 8 fotografías del registro en Plaza de Mayo (sin pies de foto)
+    const projectImages = [
+      { src: 'assets/img/tablero-modelo-laminas.jpg' },
+      { src: 'assets/img/participante-trazando-1.jpg' },
+      { src: 'assets/img/trazo-lamina-detalle.jpg' },
+      { src: 'assets/img/participante-trazando-2.jpg' },
+      { src: 'assets/img/equipo-interaccion-plaza.jpg' },
+      { src: 'assets/img/registro-campo-participantes.jpg' },
+      { src: 'assets/img/tablero-qr-enunciado.jpg' },
+      { src: 'assets/img/equipo-investigacion-grupal.jpg' }
+    ];
+
+    let currentSlide = 1;
+    let currentImageIndex = 0;
+
+    // --- Control de Pantallas (Slides 01 y 02) ---
+    function goToSlide(num) {
+      currentSlide = num;
+      const s1 = document.getElementById('slide-1');
+      const s2 = document.getElementById('slide-2');
+      const arrowIcon = document.getElementById('footer-arrow-icon');
+      const badge1 = document.getElementById('badge-slide-1');
+      const badge2 = document.getElementById('badge-slide-2');
+
+      if (num === 1) {
+        s1.classList.add('active');
+        s2.classList.remove('active');
+        if (badge1) badge1.className = 'w-7 h-7 rounded-full border border-wire-ink bg-wire-ink text-white text-[11px] font-semibold flex items-center justify-center transition';
+        if (badge2) badge2.className = 'w-7 h-7 rounded-full border border-wire-border bg-wire-panel text-wire-muted group-hover:text-wire-ink group-hover:border-wire-ink text-[11px] flex items-center justify-center transition';
+        if (arrowIcon) arrowIcon.style.transform = 'rotate(0deg)';
+      } else {
+        s1.classList.remove('active');
+        s2.classList.add('active');
+        if (badge1) badge1.className = 'w-7 h-7 rounded-full border border-wire-border bg-wire-panel text-wire-muted group-hover:text-wire-ink group-hover:border-wire-ink text-[11px] flex items-center justify-center transition';
+        if (badge2) badge2.className = 'w-7 h-7 rounded-full border border-wire-ink bg-wire-ink text-white text-[11px] font-semibold flex items-center justify-center transition';
+        if (arrowIcon) arrowIcon.style.transform = 'rotate(180deg)';
+      }
+    }
+
+    function toggleSlide() {
+      goToSlide(currentSlide === 1 ? 2 : 1);
+    }
+
+    // --- Carrusel de Imágenes ---
+    function updateCarouselView() {
+      const item = projectImages[currentImageIndex];
+      const mainImg = document.getElementById('carousel-main-img');
+      const counter = document.getElementById('carousel-counter');
+
+      if (mainImg) mainImg.src = item.src;
+      if (counter) counter.innerText = `${currentImageIndex + 1} / ${projectImages.length}`;
+
+      // Actualizar también lightbox si está abierto
+      const lightboxImg = document.getElementById('lightbox-img');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      if (lightboxImg) lightboxImg.src = item.src;
+      if (lightboxCounter) lightboxCounter.innerText = `${currentImageIndex + 1} de ${projectImages.length}`;
+
+      // Actualizar bordes de miniaturas
+      document.querySelectorAll('.thumb-btn').forEach((btn, idx) => {
+        if (idx === currentImageIndex) {
+          btn.className = 'thumb-btn w-12 h-9 sm:w-14 sm:h-10 rounded-lg overflow-hidden border-2 border-wire-ink shadow-xs shrink-0 cursor-pointer transition scale-105';
+        } else {
+          btn.className = 'thumb-btn w-12 h-9 sm:w-14 sm:h-10 rounded-lg overflow-hidden border border-wire-border/80 opacity-60 hover:opacity-100 shadow-2xs shrink-0 cursor-pointer transition';
+        }
+      });
+    }
+
+    function prevImage() {
+      currentImageIndex = (currentImageIndex - 1 + projectImages.length) % projectImages.length;
+      updateCarouselView();
+    }
+
+    function nextImage() {
+      currentImageIndex = (currentImageIndex + 1) % projectImages.length;
+      updateCarouselView();
+    }
+
+    function selectImage(idx) {
+      currentImageIndex = idx;
+      updateCarouselView();
+    }
+
+    function buildThumbnails() {
+      const track = document.getElementById('thumbnails-track');
+      if (!track) return;
+      track.innerHTML = '';
+      projectImages.forEach((img, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => selectImage(idx);
+        btn.setAttribute('aria-label', `Ver imagen ${idx + 1}`);
+        btn.className = idx === 0
+          ? 'thumb-btn w-12 h-9 sm:w-14 sm:h-10 rounded-lg overflow-hidden border-2 border-wire-ink shadow-xs shrink-0 cursor-pointer transition scale-105'
+          : 'thumb-btn w-12 h-9 sm:w-14 sm:h-10 rounded-lg overflow-hidden border border-wire-border/80 opacity-60 hover:opacity-100 shadow-2xs shrink-0 cursor-pointer transition';
+        btn.innerHTML = `<img src="${img.src}" alt="miniatura ${idx + 1}" class="w-full h-full object-cover pointer-events-none" />`;
+        track.appendChild(btn);
+      });
+    }
+
+    // --- Modal Lightbox (Agrandar Imagen) ---
+    function openLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) {
+        modal.classList.remove('hidden');
+        updateCarouselView();
+      }
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    // --- Soporte de Teclado ---
+    window.addEventListener('keydown', (e) => {
+      const lightbox = document.getElementById('lightbox-modal');
+      const isLightboxOpen = lightbox && !lightbox.classList.contains('hidden');
+
+      if (e.key === 'Escape' && isLightboxOpen) {
+        closeLightbox();
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        prevImage();
+      } else if (e.key === 'ArrowRight') {
+        nextImage();
+      } else if (e.key === 'ArrowDown' || e.key === 'PageDown') {
+        if (!isLightboxOpen && currentSlide === 1) goToSlide(2);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        if (!isLightboxOpen && currentSlide === 2) goToSlide(1);
+      }
+    });
+
+    // Cerrar lightbox haciendo clic fuera de la foto
+    document.getElementById('lightbox-modal')?.addEventListener('click', (e) => {
+      if (e.target.id === 'lightbox-modal') {
+        closeLightbox();
+      }
+    });
+
+    // Inicialización al cargar la página
+    document.addEventListener('DOMContentLoaded', () => {
+      buildThumbnails();
+      updateCarouselView();
+      goToSlide(1);
+    });
+  </script>
+
+</body>
+</html>

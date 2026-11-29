@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>La Plaza como Punto de Encuentro Ciudadano</title>
+
+  <!-- Tailwind CSS (utilidades de diseño rápido) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            wire: {
+              bg: '#fbf6fb',       /* Rosado blanquito más claro y luminoso */
+              panel: '#ffffff',
+              card: '#fdf9fd',
+              border: '#e8dbe6',
+              ink: '#0f172a',
+              muted: '#475569',
+              accent: '#e24a5b',
+              coral: '#e24a5b',
+              amber: '#f28e4b',
+              emerald: '#62b07c',
+              violet: '#9f82c4'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Tipografía sin serif de Google Fonts (Plus Jakarta Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Hoja de estilos compartida -->
+  <link rel="stylesheet" href="css/style.css?v=20261129b" />
+
+  <!-- Lógica e interacciones compartidas -->
+  <script src="js/script.js?v=20261129b" defer></script>
+</head>
+<body class="slides-mode h-screen w-screen relative overflow-hidden">
+
+  <!-- ===================================================================
+       LIENZO DE CÍRCULOS SUELTOS Y TRANSICIÓN ZOOM (PANTALLA 01 <-> 02)
+       =================================================================== -->
+  <canvas id="ambient-circles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0 transition-opacity duration-500"></canvas>
+
+  <!-- ===================================================================
+       BARRA SUPERIOR FIJA (oculta en Pantalla 01; visible desde Pantalla 02)
+       =================================================================== -->
+  <header id="global-header" class="fixed top-0 left-0 right-0 h-11 sm:h-12 px-6 sm:px-10 border-b border-wire-border/70 bg-wire-bg/85 backdrop-blur flex items-center justify-between z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+    <div class="flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-wire-ink"></span>
+      <span class="text-xs font-semibold tracking-wider uppercase text-wire-ink">
+        La Plaza como Punto de Encuentro Ciudadano
+      </span>
+    </div>
+
+    <div class="flex items-center gap-4">
+      <a href="about.html" class="text-xs text-wire-muted hover:text-wire-ink transition">
+        Lee más sobre este proyecto
+      </a>
+    </div>
+  </header>
+
+  <!-- ===================================================================
+       NAVEGACIÓN LATERAL DERECHA (solo círculos; el texto aparece al pasar el cursor)
+       =================================================================== -->
+  <nav id="side-nav" aria-label="Navegación de pantallas" class="fixed right-6 top-1/2 -translate-y-1/2 z-40 flex flex-col items-end gap-3 opacity-0 pointer-events-none transition-opacity duration-300">
+    <button onclick="goToScreen(1)" class="side-nav-btn group flex items-center gap-2.5 cursor-pointer" data-screen="1" aria-label="Inicio">
+      <span class="text-[11px] text-wire-muted bg-wire-panel/90 border border-wire-border px-2.5 py-0.5 rounded-full shadow-xs opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">Inicio</span>
+      <span class="w-7 h-7 rounded-full border border-wire-ink bg-wire-ink text-white text-[11px] font-semibold flex items-center justify-center transition">01</span>
+    </button>
+    <button onclick="goToScreen(2)" class="side-nav-btn group flex items-center gap-2.5 cursor-pointer" data-screen="2" aria-label="Contexto">
+      <span class="text-[11px] text-wire-muted bg-wire-panel/90 border border-wire-border px-2.5 py-0.5 rounded-full shadow-xs opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">Contexto</span>
+      <span class="w-7 h-7 rounded-full border border-wire-border bg-wire-panel text-wire-muted group-hover:text-wire-ink group-hover:border-wire-ink text-[11px] flex items-center justify-center transition">02</span>
+    </button>
+    <button onclick="goToScreen(3)" class="side-nav-btn group flex items-center gap-2.5 cursor-pointer" data-screen="3" aria-label="Perfiles">
+      <span class="text-[11px] text-wire-muted bg-wire-panel/90 border border-wire-border px-2.5 py-0.5 rounded-full shadow-xs opacity-0 translate-x-1 pointer-events-none group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">Perfiles</span>
+      <span class="w-7 h-7 rounded-full border border-wire-border bg-wire-panel text-wire-muted group-hover:text-wire-ink group-hover:border-wire-ink text-[11px] flex items-center justify-center transition">03</span>
+    </button>
+  </nav>
+
+  <!-- ===================================================================
+       ESCENARIO PRINCIPAL (3 PANTALLAS)
+       =================================================================== -->
+  <main id="main-stage" class="relative z-10 w-full h-full flex items-center justify-center overflow-hidden">
+
+    <!-- PANTALLA 01: PORTADA -->
+    <section id="screen-1" class="slide-screen active w-full h-full flex-col items-center justify-center relative">
+      <!-- Texto central de la portada (no clickeable) -->
+      <div class="relative z-10 text-center max-w-5xl px-6 space-y-4 pointer-events-none">
+        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold uppercase tracking-tight text-wire-ink leading-[1.08]">
+          LA PLAZA COMO PUNTO DE<br />ENCUENTRO CIUDADANO
+        </h1>
+        <p class="text-base sm:text-xl font-semibold text-wire-ink/90 tracking-tight">
+          Comparativa entre Valparaíso y Buenos Aires
+        </p>
+      </div>
+
+      <!-- Única interacción clickeable en la portada: flecha inferior hacia la Pantalla 02 -->
+      <button
+        id="cover-next-btn"
+        type="button"
+        onclick="goToScreen(2)"
+        aria-label="Ir a la pantalla 2"
+        class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 p-3 text-wire-ink/85 hover:text-wire-ink hover:translate-y-1 transition cursor-pointer"
+      >
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 6l5 5 5-5M7 13l5 5 5-5" />
+        </svg>
+      </button>
+    </section>
+
+    <!-- PANTALLA 02: INTRODUCCIÓN AL CONTEXTO DE LOS DATOS (MASA DE PARTÍCULAS) -->
+    <section id="screen-2" class="slide-screen w-full h-full flex-col justify-start items-center pt-[50px] sm:pt-[54px] pb-10 pointer-events-none relative">
+      <div class="w-full max-w-2xl mx-auto px-4 space-y-1.5 shrink-0 pointer-events-auto text-center">
+        <!-- 1. Texto en rojo centrado con espaciado mínimo respecto a la barra superior -->
+        <span class="text-[10px] tracking-widest uppercase text-wire-accent font-bold block text-center">02 // Contexto</span>
+
+        <!-- 2. Párrafos que siguen centrados con al menos 11 palabras en la primera línea y máx 15 palabras por línea sin huérfanas -->
+        <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-wire-ink leading-snug max-w-2xl mx-auto text-center">
+          Cada persona transita el espacio público bajo un propósito y una percepción<br class="hidden sm:inline" /> diferente hacia su entorno.
+        </h2>
+
+        <div class="text-[13px] sm:text-[14px] text-wire-muted font-normal leading-relaxed space-y-1 max-w-[620px] mx-auto text-center">
+          <p>
+            A partir del levantamiento de datos sobre los flujos en la Plaza Sotomayor (Valparaíso)<br class="hidden sm:inline" />
+            y su comparativa en la Plaza de Mayo (Buenos Aires), la investigación demuestra que<br class="hidden sm:inline" />
+            el espacio público no es neutro, evidenciando que la experiencia peatonal responde<br class="hidden sm:inline" />
+            a patrones que afectan a diferentes grupos de transeúntes.
+          </p>
+          <p>
+            La identificación de perfiles permite ver cómo se condiciona la vida diaria de quienes<br class="hidden sm:inline" />
+            recorren la plaza, distinguiendo sus dinámicas de uso y qué cambia según cada persona.
+          </p>
+        </div>
+
+        <!-- 3. Puntos de colores que presentan los perfiles: justo abajo de estos párrafos de texto, centrado -->
+        <div class="pt-1 flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[11.5px] font-medium text-slate-600 select-none">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#e24a5b]"></span> Estudiante</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f28e4b]"></span> Trabajador</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#62b07c]"></span> Turista</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#9f82c4]"></span> Jubilado</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#f0c652]"></span> Desempleado</span>
+        </div>
+      </div>
+
+      <!-- Contenedor transparente donde se proyecta el tooltip sobre los círculos del lienzo maestro -->
+      <div id="s2-masses-wrapper" class="relative flex-1 w-full min-h-[280px] pointer-events-none">
+        <!-- Tooltip interactivo con cantidad exacta, porcentaje, ritmo, evaluación de desplazamiento y observaciones -->
+        <div id="s2-hover-tooltip" class="hidden absolute min-w-[270px] max-w-[360px] bg-white/95 text-wire-ink border border-wire-border p-4 rounded-2xl shadow-xl pointer-events-none z-30 text-xs leading-relaxed backdrop-blur transition-all duration-150">
+          <div class="flex items-center justify-between pb-2 mb-2 border-b border-wire-border/60">
+            <span id="s2-tip-badge" class="font-bold text-[11px] px-2.5 py-0.5 rounded-full text-white shadow-xs"></span>
+            <span id="s2-tip-city" class="text-[10px] font-bold uppercase tracking-wider text-wire-muted"></span>
+          </div>
+          <div id="s2-tip-title" class="font-bold text-sm mb-1.5 text-wire-ink"></div>
+          <p id="s2-tip-desc" class="text-xs text-wire-muted mb-3 leading-relaxed"></p>
+          <div class="text-[11px] bg-wire-card/90 p-2.5 rounded-xl space-y-1.5 border border-wire-border/50">
+            <div class="flex items-center justify-between text-wire-muted">
+              <span>Ritmo:</span>
+              <span id="s2-tip-speed" class="text-wire-ink font-semibold"></span>
+            </div>
+            <div class="flex items-center justify-between text-wire-muted">
+              <span class="whitespace-nowrap">Evaluación de desplazamiento:</span>
+              <span id="s2-tip-comfort" class="text-wire-accent font-semibold ml-2 text-right"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PANTALLA 03: DATOS RECOPILADOS (PERFILES Y MOTIVOS A PANTALLA COMPLETA) -->
+    <section id="screen-3" class="slide-screen w-full h-full flex-col justify-start items-center pt-[50px] sm:pt-[54px] pb-10 pointer-events-none relative">
+      <!-- Encabezado con exactamente el mismo inicio vertical y espaciado mínimo que la pantalla 02 -->
+      <div class="w-full max-w-2xl mx-auto px-4 space-y-1.5 shrink-0 pointer-events-auto text-center">
+        <!-- 1. Texto en rojo centrado -->
+        <span class="text-[10px] tracking-widest uppercase text-wire-accent font-bold block text-center">03 // Perfiles</span>
+
+        <!-- 2. Título principal -->
+        <h2 class="text-base sm:text-lg md:text-xl font-bold tracking-tight text-wire-ink leading-snug max-w-2xl mx-auto text-center">
+          Densidad de perfiles y conexiones de uso
+        </h2>
+
+        <!-- 3. Párrafo explicativo -->
+        <div class="text-[13px] sm:text-[14px] text-wire-muted font-normal leading-relaxed max-w-[620px] mx-auto text-center">
+          <p>
+            Explorar cada grupo deja en evidencia qué motivos y dificultades son compartidos entre<br class="hidden sm:inline" />
+            Valparaíso y Buenos Aires y cuáles responden a las condiciones propias de cada plaza.
+          </p>
+        </div>
+      </div>
+
+      <!-- Contenedor transparente donde flota el modal de detalle sobre las constelaciones -->
+      <div id="s3-constellation-wrapper" class="relative flex-1 w-full min-h-[280px] pointer-events-none">
+        <!-- Panel flotante que empieza directamente con el nombre del perfil, más compacto verticalmente para no cortarse jamás -->
+        <div id="s3-detail-modal" class="hidden absolute top-1 sm:top-2 left-4 sm:left-6 w-[365px] sm:w-[385px] max-w-[92vw] max-h-[calc(100vh-140px)] overflow-y-auto bg-white/95 border border-wire-border rounded-2xl p-3.5 shadow-xl backdrop-blur z-30 transition-all duration-200 pointer-events-auto select-none">
+          <!-- Botón de cerrar arriba a la derecha -->
+          <button onclick="closeS3DetailModal()" aria-label="Cerrar" class="absolute top-3 right-3 w-6 h-6 rounded-full bg-wire-card hover:bg-wire-border/70 text-wire-ink flex items-center justify-center text-xs font-bold cursor-pointer transition">✕</button>
+
+          <!-- Título directo del perfil (sin cabecera de "Detalle de Perfil") -->
+          <div class="flex items-center gap-2.5 pr-8">
+            <span id="s3-color-dot" class="w-3.5 h-3.5 rounded-full bg-wire-accent shrink-0"></span>
+            <div>
+              <h3 id="s3-title" class="text-base font-bold text-wire-ink leading-tight">Estudiante</h3>
+              <span id="s3-count-tag" class="text-[11.5px] font-semibold text-wire-muted">17 personas</span>
+            </div>
+          </div>
+
+          <!-- Descripción del perfil -->
+          <p id="s3-desc" class="text-xs text-wire-muted mt-1.5 leading-snug"></p>
+
+          <!-- Motivo del Recorrido con revelación al pasar el cursor (sin scroll) -->
+          <div class="mt-2">
+            <span class="text-[10px] uppercase tracking-wider text-wire-muted font-bold block mb-1">Motivo del Recorrido</span>
+            <div id="s3-motives-list" class="space-y-1">
+              <!-- Se genera dinámicamente con interacción hover y barra de 25 puntos -->
+            </div>
+          </div>
+
+          <!-- Mayor dificultad (siempre visible en la parte inferior) -->
+          <div class="mt-2 pt-2 border-t border-wire-border/50 flex items-center justify-between text-xs">
+            <span class="text-wire-muted whitespace-nowrap text-[11px] font-medium">Mayor dificultad:</span>
+            <span id="s3-top-diff" class="font-bold text-wire-coral ml-2 text-right text-[11.5px] leading-tight">Dificultad para cruzar las calles</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filtros de territorio: posicionados abajo cerca de la flecha, con texto más grande y centrados -->
+      <div class="absolute bottom-10 sm:bottom-11 left-1/2 -translate-x-1/2 z-30 pointer-events-auto select-none">
+        <div class="inline-flex items-center p-1 bg-white/95 backdrop-blur-md rounded-xl border border-wire-border/80 shadow-xs gap-1.5">
+          <button
+            id="s3-tab-valpo"
+            type="button"
+            onclick="selectScreen3Territory('valparaiso')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[12.5px] font-bold transition-all duration-200 bg-wire-ink text-white shadow-xs cursor-pointer"
+          >
+            Plaza Sotomayor
+          </button>
+          <button
+            id="s3-tab-ambos"
+            type="button"
+            onclick="selectScreen3Territory('ambos')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[12.5px] font-bold transition-all duration-200 text-wire-muted hover:text-wire-ink hover:bg-wire-card cursor-pointer"
+          >
+            General
+          </button>
+          <button
+            id="s3-tab-ba"
+            type="button"
+            onclick="selectScreen3Territory('buenosaires')"
+            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-[12.5px] font-bold transition-all duration-200 text-wire-muted hover:text-wire-ink hover:bg-wire-card cursor-pointer"
+          >
+            Plaza de Mayo
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================
+       PIE DE PÁGINA FIJO (oculto en Pantalla 01; misma flecha doble centrada)
+       Mantiene pointer-events-none en el contenedor para que nunca bloquee la barra
+       =================================================================== -->
+  <footer id="global-footer" class="fixed bottom-0 left-0 right-0 h-12 flex items-center justify-center z-40 opacity-0 pointer-events-none transition-opacity duration-300">
+    <button onclick="nextScreen()" aria-label="Siguiente pantalla" class="p-2 text-wire-ink/85 hover:text-wire-ink hover:translate-y-0.5 transition cursor-pointer pointer-events-auto">
+      <svg id="footer-arrow-icon" class="w-6 h-6 transition-transform duration-300 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 6l5 5 5-5M7 13l5 5 5-5" />
+      </svg>
+    </button>
+  </footer>
+
+</body>
+</html>
